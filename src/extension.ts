@@ -4,9 +4,9 @@ import { mixinsData, Mixin } from './mixins-data';
 export function activate(context: vscode.ExtensionContext) {
 	console.log('LESS Mixins Autocomplete extension activated');
 
-	// Регистрируем провайдер автодополнения
+	// Регистрируем провайдер автодополнения для LESS и Vue файлов
 	const completionProvider = vscode.languages.registerCompletionItemProvider(
-		'less',
+		['less', 'vue'],
 		{
 			provideCompletionItems(
 				document: vscode.TextDocument,
@@ -64,7 +64,7 @@ export function activate(context: vscode.ExtensionContext) {
 	);
 
 	// Регистрируем hover provider для документации при наведении
-	const hoverProvider = vscode.languages.registerHoverProvider('less', {
+	const hoverProvider = vscode.languages.registerHoverProvider(['less', 'vue'], {
 		provideHover(document, position): vscode.Hover | undefined {
 			const range = document.getWordRangeAtPosition(position);
 			if (!range) {
@@ -105,7 +105,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 	// Регистрируем signature help для параметров
 	const signatureHelpProvider = vscode.languages.registerSignatureHelpProvider(
-		'less',
+		['less', 'vue'],
 		{
 			provideSignatureHelp(
 				document,

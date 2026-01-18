@@ -19,7 +19,8 @@
 		"css"
 	],
 	"activationEvents": [
-		"onLanguage:less"
+		"onLanguage:less",
+		"onLanguage:vue"
 	],
 	"main": "./out/extension.js",
 	"contributes": {
