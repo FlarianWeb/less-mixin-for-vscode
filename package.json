@@ -1,0 +1,54 @@
+{
+	"name": "less-mixin-autocomplete",
+	"displayName": "LESS Mixins Autocomplete",
+	"description": "Autocomplete and IntelliSense for @flarian/less-mixin library",
+	"version": "0.1.0",
+	"publisher": "flarian",
+	"engines": {
+		"vscode": "^1.85.0"
+	},
+	"categories": [
+		"Programming Languages",
+		"Snippets"
+	],
+	"keywords": [
+		"less",
+		"mixins",
+		"autocomplete",
+		"intellisense",
+		"css"
+	],
+	"activationEvents": [
+		"onLanguage:less"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"languages": [
+			{
+				"id": "less",
+				"extensions": [
+					".less"
+				]
+			}
+		]
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"lint": "eslint src --ext ts"
+	},
+	"devDependencies": {
+		"@types/node": "^20.x",
+		"@types/vscode": "^1.85.0",
+		"@typescript-eslint/eslint-plugin": "^6.x",
+		"@typescript-eslint/parser": "^6.x",
+		"eslint": "^8.x",
+		"typescript": "^5.x"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/FlarianWeb/less-mixin-vscode.git"
+	},
+	"license": "MIT"
+}
